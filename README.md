@@ -29,8 +29,8 @@ Started November 2026 after a Baby-G stayed on DST a week into standard time.
 | Part | Notes |
 |---|---|
 | Raspberry Pi 2 Model B | txtempus supports Pi 1–4 (not Pi 5). Same board outline and header as a Pi 3 |
-| [DRV8833 dual H-bridge breakout](https://www.amazon.com/dp/B07S4FVY9M) | 5-pack from Amazon, ~$8. Only the A channel is used |
-| [Tufgo WWVB receiver module (MAS6181B)](https://www.amazon.com/dp/B0H1GP9LSJ) | ~$7 — bought **only for its 60 kHz ferrite rod + coil**. Receiver PCB unused |
+| [DRV8833 dual H-bridge breakout](https://www.amazon.com/dp/B07S4FVY9M) | 5-pack from Amazon, about $9. Only the A channel is used |
+| [Tufgo WWVB receiver module (MAS6181B)](https://www.amazon.com/dp/B0H1GP9LSJ) | About $9 — bought **only for its 60 kHz ferrite rod + coil**. Receiver PCB unused |
 | TP-Link TL-WN725N USB Wi-Fi | Works out of the box on Raspberry Pi OS (rtl8188eu in kernel) |
 | 32 GB microSD | Raspberry Pi OS Lite, 32-bit (Pi 2 is ARMv7) |
 | 5 V / 2.5 A micro-USB supply | |
