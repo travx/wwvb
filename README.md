@@ -78,9 +78,8 @@ where it leaves the coil.
   lie face-up with 12 o'clock against the low rail at the front edge, directly over the rod.
 - `case/wwvb_case.scad` is the parametric source. `tools/build_case_stl.py` regenerates the base
   STL with trimesh + manifold3d if OpenSCAD isn't installed.
-- v1 base (`wwvb_case_base_v1_superseded.stl`) had the power cutout on the wrong wall — the Pi's
-  geometry forces micro-USB and the header onto opposite long edges, which v1 ignored. Kept for
-  reference only.
+- An earlier v1 base had the power cutout on the wrong wall: the Pi's geometry forces micro-USB
+  and the header onto opposite long edges, which v1 ignored. v2 fixes that; v1 is no longer included.
 
 Assembly order: rod in saddles (hot glue on the bare ferrite) → DRV8833 taped into the bay pad →
 Pi on standoffs → five jumpers → dongle, SD card, power → lid.
@@ -137,6 +136,12 @@ sudo raspi-config nonint disable_bootro && sudo reboot
 ```
 
 ## Using it
+
+![A Citizen Eco-Drive on the lid after a successful receive](watch_test.jpg)
+
+First real test, 27 November 2026: a Citizen Eco-Drive radio-controlled watch (H874) in manual
+receive, 12 o'clock toward the front edge. The second hand on **OK** is the watch reporting a
+successful reception.
 
 - Watches on the lid at bedtime, 12 o'clock toward the front edge. They sync themselves between
   2 and 5 AM.

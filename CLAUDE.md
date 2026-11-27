@@ -73,8 +73,8 @@ it, and the DRV8833 bay is at the right end.
 The Pi is mounted with the **SD card at the right end**, so every Pi feature measured "from the SD
 end" is computed as `pi_ox + pi_x - offset` (standoffs, the back-wall connector slot). This is the
 whole point of v2: a Pi's micro-USB and GPIO header are on opposite long edges, and v1 put the power
-cutout on the wrong wall. `case/wwvb_case_base_v1_superseded.stl` is kept for reference only — don't
-regenerate or "fix" it. The lid did not change between v1 and v2.
+cutout on the wrong wall. The v1 STL has been removed from the repo. The lid did not change between
+v1 and v2.
 
 ### Wiring appears in four places
 
