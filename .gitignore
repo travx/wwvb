@@ -1,0 +1,11 @@
+# local-only: never publish
+sudo
+
+.DS_Store
+
+# scratch output from tools/draw_*.py
+wiring.svg
+wiring.html
+layout.html
+
+__pycache__/

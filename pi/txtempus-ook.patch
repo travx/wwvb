@@ -1,0 +1,39 @@
+--- a/src/rpi-control.cc	2026-11-23 00:13:10
++++ b/src/rpi-control.cc	2026-11-23 00:13:21
+@@ -191,12 +191,15 @@
+   EnableClockOutput(false);
+ }
+ 
++// H-bridge build (on-off keying): GPIO4 feeds a DRV8833 input directly, so it
++// must never float. "Off" drives the pin low instead of making it an input,
++// and the function-select field is changed in a single write so the pin goes
++// straight from clock to low and back.
+ void GPIO::EnableClockOutput(bool on) {
+-  if (on) {
+-    ALT0_GPIO(4);  // Pinmux GPIO4 into outputting clock.
+-  } else {
+-    INP_GPIO(4);
+-  }
++  const uint32_t kShift = 4 * 3;  // GPIO4 lives in GPFSEL0, 3 bits per pin.
++  if (!on) ClearBits(1 << 4);     // Output latch low before switching to it.
++  const uint32_t fsel = *gpio_port_ & ~(7u << kShift);
++  *gpio_port_ = fsel | ((on ? 4u : 1u) << kShift);  // 4 = ALT0 (GPCLK0), 1 = out
+ }
+ 
+ // We are not interested in the _exact_ model, just good enough to determine
+@@ -325,12 +328,11 @@
+       EnableClockOutput(false);
+       break;
+     case CarrierPower::LOW:
+-      RequestOutput(kAttenuationGPIOBit);  // Pull down.
+-      ClearBits(kAttenuationGPIOBit);
+-      EnableClockOutput(true);
++      // H-bridge build (on-off keying): there is no attenuation divider on
++      // GPIO17, so reduced power is sent as carrier off.
++      EnableClockOutput(false);
+       break;
+     case CarrierPower::HIGH:
+-      RequestInput(kAttenuationGPIOBit);  // High-Z
+       EnableClockOutput(true);
+       break;
+   }

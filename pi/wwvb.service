@@ -1,0 +1,13 @@
+[Unit]
+Description=WWVB 60 kHz time-signal transmitter (txtempus)
+After=network-online.target time-sync.target
+Wants=network-online.target time-sync.target
+
+[Service]
+Type=simple
+ExecStart=/home/travis/txtempus/build/txtempus -s WWVB
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
